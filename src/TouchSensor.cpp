@@ -2,23 +2,41 @@
 #include "GlobalState.h"
 
 // ============================================
-// TOUCH SENSOR
+// TOUCH SENSOR (with anti false-trigger logic)
 // ============================================
 
 bool checkTouchSensor() {
+    unsigned long currentTime = millis();
     bool currentReading = digitalRead(TOUCH_PIN);
+    
+    // Cooldown period - ignore touches for TOUCH_COOLDOWN_TIME after last trigger
+    if (currentTime - lastTouchTrigger < TOUCH_COOLDOWN_TIME) {
+        return false;
+    }
     
     // Debouncing logic
     if (currentReading != lastTouchState) {
-        touchDebounceStart = millis();
+        touchDebounceStart = currentTime;
         touchStable = false;
         lastTouchState = currentReading;
-    } else if (!touchStable && (millis() - touchDebounceStart >= TOUCH_DEBOUNCE_TIME)) {
-        touchStable = true;
+        
+        // Track when HIGH signal started
         if (currentReading == HIGH) {
-            DEBUG_PRINTLN("[TOUCH] Touch sensor activated!");
-            return true;
+            touchHighStart = currentTime;
         }
+    } 
+    else if (!touchStable && (currentTime - touchDebounceStart >= TOUCH_DEBOUNCE_TIME)) {
+        touchStable = true;
+    }
+    
+    // Check if touch has been held long enough (after debounce)
+    if (touchStable && currentReading == HIGH && 
+        (currentTime - touchHighStart >= TOUCH_MIN_HOLD_TIME)) {
+        
+        DEBUG_PRINTLN("[TOUCH] Touch sensor activated!");
+        lastTouchTrigger = currentTime;  // Update cooldown timer
+        touchStable = false;  // Reset for next touch
+        return true;
     }
     
     return false;

@@ -50,6 +50,8 @@ bool buzzerState = false;
 bool lastTouchState = false;
 unsigned long touchDebounceStart = 0;
 bool touchStable = false;
+unsigned long touchHighStart = 0;
+unsigned long lastTouchTrigger = 0;
 
 // ============================================
 // LED STATE

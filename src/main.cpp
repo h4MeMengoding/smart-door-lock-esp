@@ -51,7 +51,7 @@ void setup() {
     pinMode(BUZZER_PIN, OUTPUT);
     pinMode(RELAY_PIN, OUTPUT);
     pinMode(LED_PIN, OUTPUT);
-    pinMode(TOUCH_PIN, INPUT);
+    pinMode(TOUCH_PIN, INPUT_PULLDOWN);
     
     digitalWrite(BUZZER_PIN, LOW);
     

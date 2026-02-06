@@ -70,6 +70,8 @@ extern bool buzzerState;
 extern bool lastTouchState;
 extern unsigned long touchDebounceStart;
 extern bool touchStable;
+extern unsigned long touchHighStart;      // When HIGH signal started
+extern unsigned long lastTouchTrigger;    // Last time touch was registered
 
 // ============================================
 // LED STATE

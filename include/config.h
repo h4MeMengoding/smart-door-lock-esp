@@ -56,9 +56,11 @@ const byte MASTER_CARDS[MAX_MASTER_CARDS][8] = {
 // ⏱️ TIMING CONFIGURATION
 // ============================================
 
-#define UNLOCK_DURATION         1000    // 5 seconds door unlock time
+#define UNLOCK_DURATION         6000    // 5 seconds door unlock time
 #define REGISTRATION_TIMEOUT    15000   // 15 seconds registration mode timeout
-#define TOUCH_DEBOUNCE_TIME     50      // 50ms touch sensor debounce
+#define TOUCH_DEBOUNCE_TIME     150     // 150ms touch sensor debounce (anti-noise)
+#define TOUCH_MIN_HOLD_TIME     200     // 200ms minimum hold time (anti false-trigger)
+#define TOUCH_COOLDOWN_TIME     1000    // 1 second cooldown after touch detected
 #define RFID_COOLDOWN_TIME      1000    // 1 second cooldown between same card taps
 #define RELAY_MIN_CYCLE_TIME    500     // 500ms minimum between relay cycles
 
